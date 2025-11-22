@@ -1,0 +1,92 @@
+
+:root{
+  --brand:#8FAB36;
+  --dark:#2F3E1E;
+  --neutral:#F5F5F5;
+  --radius:8px;
+}
+*{box-sizing:border-box;font-family:Inter, Arial, sans-serif;margin:0;padding:0}
+body{background:#fff;color:#111;line-height:1.5}
+.header{display:flex;align-items:center;gap:16px;padding:16px 24px;border-bottom:1px solid #eee}
+.header img.logo{width:120px;height:auto;border-radius:8px;object-fit:cover}
+.nav{margin-left:auto}
+.nav a{margin-left:12px;text-decoration:none;color:#111;font-weight:600}
+.container{max-width:1100px;margin:28px auto;padding:0 20px}
+.hero{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.hero-left{flex:1;min-width:280px}
+.hero-left h1{font-size:28px;margin-bottom:12px;color:var(--dark)}
+.hero-left p{margin-bottom:16px}
+.btn{background:var(--brand);color:#fff;padding:12px 18px;border-radius:var(--radius);text-decoration:none;display:inline-block}
+.form-card{background:#fff;border:1px solid #eee;padding:16px;border-radius:8px;box-shadow:0 4px 18px rgba(0,0,0,0.06);min-width:280px}
+.form-card label{display:block;font-size:13px;margin-top:8px}
+.form-card input,.form-card select,.form-card textarea{width:100%;padding:8px;margin-top:6px;border:1px solid #ddd;border-radius:6px}
+.photos-row{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap}
+.photos-row img{flex:1;min-width:180px;border-radius:6px;object-fit:cover;height:180px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:28px}
+.card{border:1px solid #eee;padding:16px;border-radius:8px;background:#fff}
+.chat-slot{margin-top:24px;padding:12px;border:1px dashed #ddd;border-radius:6px;background:#fafafa}
+.footer{background:#111;color:#fff;padding:24px;margin-top:32px}
+.footer .container{max-width:1100px}
+@media(max-width:800px){
+  .hero{flex-direction:column}
+  .photos-row img{height:140px}
+  .header img.logo{width:90px}
+}
+/* ============================================================
+   FINAL CLEAN NAVIGATION – DESKTOP + MOBILE
+   ============================================================ */
+
+/* Header layout */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 24px;
+}
+
+/* Center navigation on desktop */
+.nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  gap: 32px; /* spacing between links */
+  margin-left: 0 !important;
+}
+
+/* Desktop button styles */
+.nav a {
+  font-size: 18px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 10px 16px;
+  border-radius: 6px;
+  text-decoration: none;
+  color: #111;
+  transition: 0.25s ease;
+}
+
+.nav a:hover {
+  background: rgba(143,171,54,0.15);
+  color: var(--brand);
+}
+
+/* ============================================================
+   MOBILE FIX – KEEPS EVERYTHING FROM BREAKING
+   ============================================================ */
+@media(max-width:800px) {
+  .header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .nav {
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav a {
+    font-size: 17px;
+    padding: 12px 18px;
+  }
+}

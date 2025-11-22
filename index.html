@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Living Clean Landscapes — Demo</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="header">
+  <img class="logo" src="assets/header.jpg" alt="Living Clean Landscapes Logo">
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="services.html">Services</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div class="hero-left">
+      <h1>Transforming Neighborhoods, One Clean &amp; Beautiful Landscape at a Time</h1>
+      <p>Reliable, detail-focused property services designed to keep your home and yard looking their absolute best.</p>
+      <a class="btn" href="contact.html">Get a Free Estimate</a>
+    </div>
+    <aside class="form-card" style="width:340px;">
+      <h3>Request a Free Quote</h3>
+      <p style="font-size:14px;color:#555">Fast Response • Honest Pricing • Professional Results</p>
+      <!-- Front-end only form: replace action with a backend or form service -->
+      <form id="leadForm">
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Your full name">
+        <label for="phone">Phone</label>
+        <input id="phone" name="phone" type="text" placeholder="Phone number">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="Email">
+        <label for="address">Address</label>
+        <input id="address" name="address" type="text" placeholder="Service address (optional)">
+        <label for="service">Service Needed</label>
+        <select id="service" name="service">
+          <option>Gardener</option>
+          <option>Handyman</option>
+          <option>Tree service</option>
+          <option>Sprinkler installation &amp; repair</option>
+          <option>Landscape contractor</option>
+          <option>House cleaning</option>
+          <option>Waste Management</option>
+        </select>
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="3" placeholder="Tell us about your project"></textarea>
+        <button type="button" class="btn" onclick="submitDemoForm()">Request Quote</button>
+        <p id="formStatus" style="font-size:13px;margin-top:8px;color:#333"></p>
+      </form>
+    </aside>
+  </section>
+
+  <section class="photos-row" aria-label="Portfolio photos">
+    <img src="assets/photo1.jpg" alt="Project photo 1">
+    <img src="assets/photo2.jpg" alt="Project photo 2">
+    <img src="assets/photo3.jpg" alt="Project photo 3">
+  </section>
+
+  <section class="services" aria-label="Services overview">
+    <div class="card">
+      <h3>Gardener</h3>
+      <p>Professional plant care, trimming, and garden maintenance to keep your landscape thriving.</p>
+    </div>
+    <div class="card">
+      <h3>Handyman</h3>
+      <p>Reliable home fixes, repairs, and small projects done right the first time.</p>
+    </div>
+    <div class="card">
+      <h3>Tree Service</h3>
+      <p>Tree trimming, pruning, limb removal, and health maintenance for safe, healthy trees.</p>
+    </div>
+    <div class="card">
+      <h3>Sprinkler Installation &amp; Repair</h3>
+      <p>Professional irrigation services to keep your lawn properly hydrated and functioning.</p>
+    </div>
+    <div class="card">
+      <h3>Landscape Contractor</h3>
+      <p>Design, installation, full renovations, and property refreshes.</p>
+    </div>
+    <div class="card">
+      <h3>House Cleaning</h3>
+      <p>Interior cleaning and recurring maintenance for a fresh, organized home.</p>
+    </div>
+    <div class="card">
+      <h3>Waste Management</h3>
+      <p>Yard waste removal, junk hauling, and property cleanouts to keep your yard tidy.</p>
+    </div>
+  </section>
+
+  <section class="chat-slot" aria-label="Chatbot embed">
+        <div id="chatbot-slot-home"> <script>
+  (function(e,a,d,i,c,t=a.createElement(d)){e[c]=e[c]||function(){(e[c].q=e[c].q||[]).push(arguments)},t.src=i,t.async=1,a.body.insertAdjacentElement("beforeend",t)})(window,document,"script","https://widget.quickchat.ai/chat.js","_quickchat");
+  _quickchat("host", "app.quickchat.ai");
+  _quickchat("init", "aaz5sl5sy2");
+</script> </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p>© Living Clean Landscapes LLC — Demo • All content editable</p>
+  </div>
+</footer>
+
+<script>
+function submitDemoForm(){
+  var name=document.getElementById('name').value;
+  var phone=document.getElementById('phone').value;
+  var service=document.getElementById('service').value;
+  var status=document.getElementById('formStatus');
+  if(!name || !phone){ status.textContent='Please provide your name and phone.'; return; }
+  var subject = encodeURIComponent('New Quote Request: ' + service + ' - ' + name);
+  var body = encodeURIComponent('Name: '+name+'%0APhone: '+phone+'%0AService: '+service);
+  window.location.href = 'mailto:youremail@example.com?subject=' + subject + '&body=' + body;
+  status.textContent='Opening email client...';
+}
+</script>
+
+</body>
+</html>
